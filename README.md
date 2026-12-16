@@ -1,8 +1,8 @@
-# agent-deployment-patterns
+# Four deployment patterns for the same AI agent
 
-One tiny AI agent, deployed four ways: **batch**, **stream**, **real-time**, and **edge**.
-A runnable, dependency-free demonstration of the four standard deployment patterns for
-agentic systems and what each one optimizes for.
+Run the same agent in **batch**, **stream**, **real-time** and **edge**
+modes. The examples use only the Python standard library and show how
+each pattern handles incoming work.
 
 ## What this does and why
 
@@ -43,22 +43,7 @@ edge (sockets are disabled during the run).
 How the pieces fit: every `deploy_*.py` file is an *adapter* around the identical
 `Agent`. Nothing in `agent/` knows how it is deployed — that separation is the point.
 
-```mermaid
-flowchart TB
-    subgraph core [shared agent core]
-        A[Agent<br/>retrieve - reason - act]
-        L[MockLLM] --> A
-        T[ToolBox] --> A
-    end
-    B[deploy_batch.py<br/>cron-style bulk job] --> A
-    S[deploy_stream.py<br/>resident pipeline consumer] --> A
-    R[deploy_realtime.py<br/>HTTP API + load-balanced replicas] --> A
-    E[deploy_edge.py<br/>on-device, offline, distilled model] --> A
-    B -.-> O1[(results store)]
-    S -.-> O2[(downstream consumers)]
-    R -.-> O3[waiting user]
-    E -.-> O4[data stays on device]
-```
+![Four deployment patterns for the same AI agent · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
