@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="704" height="766" viewBox="0 0 704 766" role="img" aria-labelledby="title description">
+  <title id="title">Four deployment patterns for the same AI agent · Architecture and data flow</title>
+  <desc id="description">MockLLM → Agent retrieve - reason - act. ToolBox → Agent retrieve - reason - act. deploy_batch.py cron-style bulk job → Agent retrieve - reason - act. deploy_stream.py resident pipeline consumer → Agent retrieve - reason - act. deploy_realtime.py HTTP API + load-balanced replicas → Agent retrieve - reason - act. deploy_edge.py on-device, offline, distilled model → Agent retrieve - reason - act. deploy_batch.py cron-style bulk job → results store. deploy_stream.py resident pipeline consumer → downstream consumers. deploy_realtime.py HTTP API + load-balanced replicas → waiting user. deploy_edge.py on-device, offline, distilled model → data stays on device.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="702" height="764" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="52.5" y="223" width="591.5" height="245" rx="17"/>
+    <g class="gray"><path d="M233.98,402.86 C267.74,398.16 308.12,392.54 346.78,387.15" class="edge-bg"/><path d="M233.98,402.86 C267.74,398.16 308.12,392.54 346.78,387.15" class="edge"/><polygon class="arrow" points="346.05,383.62 356.75,385.77 347.04,390.76"/></g>
+    <g class="gray"><path d="M227.23,329.42 C262.24,334.39 305.43,340.54 346.68,346.4" class="edge-bg"/><path d="M227.23,329.42 C262.24,334.39 305.43,340.54 346.68,346.4" class="edge"/><polygon class="arrow" points="346.99,342.81 356.68,347.83 345.97,349.94"/></g>
+    <g class="gray"><path d="M272.68,67.01 C284.83,73.25 296.26,80.82 306,90 344.43,126.24 323.67,154.8 351,200 377.07,243.11 413.96,286.49 443.4,318.23" class="edge-bg"/><path d="M272.68,67.01 C284.83,73.25 296.26,80.82 306,90 344.43,126.24 323.67,154.8 351,200 377.07,243.11 413.96,286.49 443.4,318.23" class="edge"/><polygon class="arrow" points="445.96,315.69 450.38,325.66 440.7,320.62"/></g>
+    <g class="gray"><path d="M267.81,196.73 C280.96,203 293.96,209.8 306,217 355,246.32 405.04,287.58 440.77,319.4" class="edge-bg"/><path d="M267.81,196.73 C280.96,203 293.96,209.8 306,217 355,246.32 405.04,287.58 440.77,319.4" class="edge"/><polygon class="arrow" points="442.75,316.33 448,325.9 437.93,321.69"/></g>
+    <g class="gray"><path d="M276.15,488.15 C286.32,483.52 296.38,478.78 306,474 343.52,455.37 383.94,432.42 417.45,412.55" class="edge-bg"/><path d="M276.15,488.15 C286.32,483.52 296.38,478.78 306,474 343.52,455.37 383.94,432.42 417.45,412.55" class="edge"/><polygon class="arrow" points="415.39,409.58 426.08,407.4 419.08,415.77"/></g>
+    <g class="gray"><path d="M291.02,614.01 C296.34,609.98 301.36,605.66 306,601 343.26,563.56 320.39,534.05 351,491 371.54,462.11 400.04,435.36 426,414.15" class="edge-bg"/><path d="M291.02,614.01 C296.34,609.98 301.36,605.66 306,601 343.26,563.56 320.39,534.05 351,491 371.54,462.11 400.04,435.36 426,414.15" class="edge"/><polygon class="arrow" points="423.57,411.48 433.87,407.87 428.07,417.11"/></g>
+    <g class="violet"><path d="M272.99,38 C310.18,38 350.92,38 387.04,38" class="edge-bg"/><path d="M272.99,38 C310.18,38 350.92,38 387.04,38" class="edge dash"/><polygon class="arrow" points="386.92,34.39 397.22,38 386.92,41.6"/></g>
+    <g class="violet"><path d="M267.79,153 C289.92,153 313.47,153 336.67,153" class="edge-bg"/><path d="M267.79,153 C289.92,153 313.47,153 336.67,153" class="edge dash"/><polygon class="arrow" points="336.42,149.39 346.72,153 336.42,156.6"/></g>
+    <g class="violet"><path d="M305.97,538 C333.42,538 361.48,538 387.19,538" class="edge-bg"/><path d="M305.97,538 C333.42,538 361.48,538 387.19,538" class="edge dash"/><polygon class="arrow" points="386.98,534.39 397.28,538 386.98,541.6"/></g>
+    <g class="violet"><path d="M306.46,664 C321.77,664 337.27,664 352.43,664" class="edge-bg"/><path d="M306.46,664 C321.77,664 337.27,664 352.43,664" class="edge dash"/><polygon class="arrow" points="352.02,660.39 362.32,664 352.02,667.6"/></g>
+    <rect fill="var(--cluster)" x="258.25" y="227" width="180" height="34" rx="8"/><text x="348.25" y="249.6" class="head">shared agent core</text>
+    <g class="blue"><rect class="node" x="361" y="329" width="263" height="76" rx="14"/><circle class="well" cx="392" cy="367" r="20"/><use xlink:href="#i-search" transform="translate(378.8,353.8) scale(.55)"/><text x="513.5" y="361.5" class="main">Agent</text><text x="513.5" y="384.5" class="sub">retrieve - reason - act</text></g>
+    <g class="blue"><rect class="node" x="72.5" y="380" width="161" height="68" rx="14"/><circle class="well" cx="103.5" cy="414" r="20"/><use xlink:href="#i-doc" transform="translate(90.3,400.8) scale(.55)"/><text x="174" y="420" class="main">MockLLM</text></g>
+    <g class="blue"><rect class="node" x="79" y="285" width="148" height="68" rx="14"/><circle class="well" cx="110" cy="319" r="20"/><use xlink:href="#i-doc" transform="translate(96.8,305.8) scale(.55)"/><text x="174" y="325" class="main">ToolBox</text></g>
+    <g class="blue"><rect class="node" x="33.5" y="0" width="239" height="76" rx="14"/><circle class="well" cx="64.5" cy="38" r="20"/><use xlink:href="#i-code" transform="translate(51.3,24.8) scale(.55)"/><text x="174" y="32.5" class="main">deploy_batch.py</text><text x="174" y="55.5" class="sub">cron-style bulk job</text></g>
+    <g class="green"><rect class="node" x="38.5" y="103.5" width="229" height="99" rx="14"/><circle class="well" cx="69.5" cy="153" r="20"/><use xlink:href="#i-wave" transform="translate(56.3,139.8) scale(.55)"/><text x="174" y="136" class="main">deploy_stream.py</text><text x="174" y="159" class="sub">resident pipeline</text><text x="174" y="182" class="sub">consumer</text></g>
+    <g class="blue"><rect class="node" x="0.5" y="488.5" width="305" height="99" rx="14"/><circle class="well" cx="31.5" cy="538" r="20"/><use xlink:href="#i-send" transform="translate(18.3,524.8) scale(.55)"/><text x="174" y="521" class="main">deploy_realtime.py</text><text x="174" y="544" class="sub">HTTP API + load-balanced</text><text x="174" y="567" class="sub">replicas</text></g>
+    <g class="violet"><rect class="node" x="0" y="614.5" width="306" height="99" rx="14"/><circle class="well" cx="31" cy="664" r="20"/><use xlink:href="#i-chip" transform="translate(17.8,650.8) scale(.55)"/><text x="174" y="647" class="main">deploy_edge.py</text><text x="174" y="670" class="sub">on-device, offline, distilled</text><text x="174" y="693" class="sub">model</text></g>
+    <g class="green"><rect class="node" x="401.5" y="4" width="182" height="68" rx="14"/><circle class="well" cx="432.5" cy="38" r="20"/><use xlink:href="#i-db" transform="translate(419.3,24.8) scale(.55)"/><text x="513.5" y="44" class="main">results store</text></g>
+    <g class="green"><rect class="node" x="351" y="119" width="283" height="68" rx="14"/><circle class="well" cx="382" cy="153" r="20"/><use xlink:href="#i-db" transform="translate(368.8,139.8) scale(.55)"/><text x="513.5" y="159" class="main">downstream consumers</text></g>
+    <g class="green"><rect class="node" x="401.5" y="504" width="182" height="68" rx="14"/><circle class="well" cx="432.5" cy="538" r="20"/><use xlink:href="#i-check" transform="translate(419.3,524.8) scale(.55)"/><text x="513.5" y="544" class="main">waiting user</text></g>
+    <g class="green"><rect class="node" x="366.5" y="630" width="252" height="68" rx="14"/><circle class="well" cx="397.5" cy="664" r="20"/><use xlink:href="#i-grid" transform="translate(384.3,650.8) scale(.55)"/><text x="513.5" y="670" class="main">data stays on device</text></g>
+  </g>
+</svg>
